@@ -26,8 +26,8 @@
     }
 
     /* ── VIDEO BACKGROUND (FULLSCREEN) ────────────────────── */
-    /* Tempat untuk video fullscreen: video.mp4
-       Taruh file video.mp4 di folder yang sama dengan index.html ini. */
+    /* Tempat untuk video fullscreen: fakhriprofil.mp4
+       Taruh file fakhriprofil.mp4 di folder yang sama dengan index.html ini. */
     .video-bg {
       position: fixed;
       inset: 0;
@@ -157,6 +157,54 @@
       letter-spacing: 0.05em;
     }
 
+    /* ── SOUND BUTTON + HINT ────────────────── */
+    .sound-btn {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 100px;
+      border: 1.5px solid var(--accent);
+      background: rgba(0,0,0,0.55);
+      color: var(--accent);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      animation: fadeIn 1s 0.9s ease both;
+    }
+    .sound-btn:hover { background: var(--accent); color: #000; transform: translateY(-2px); }
+    .sound-btn svg { width: 16px; height: 16px; }
+    .sound-btn .icon-on { display: none; }
+    .sound-btn.sound-on .icon-on { display: block; }
+    .sound-btn.sound-on .icon-off { display: none; }
+    .sound-btn.sound-on { background: var(--accent); color: #000; }
+
+    .sound-hint {
+      position: fixed;
+      top: 76px;
+      right: 24px;
+      z-index: 10;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+      background: rgba(0,0,0,0.45);
+      padding: 6px 12px;
+      border-radius: 100px;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.5s ease;
+      animation: fadeIn 1s 1.1s ease both;
+    }
+    .sound-hint.hidden { opacity: 0; pointer-events: none; }
+
     /* ── ANIMATIONS ─────────────────────────── */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(16px); }
@@ -167,6 +215,8 @@
       .logo img { width: 200px; }
       html, body { overflow: auto; }
       footer { position: relative; bottom: auto; margin-top: 0; }
+      .sound-btn { top: 16px; right: 16px; padding: 8px 14px; }
+      .sound-hint { top: 60px; right: 16px; }
     }
   </style>
 </head>
@@ -175,21 +225,47 @@
   <!-- ══════════════════════════════════════════════════════════════
        TEMPAT VIDEO FULLSCREEN
        ──────────────────────────────────────────────────────────────
-       File video: video.mp4 (taruh di folder yang sama dengan
+       File video: fakhriprofil.mp4 (taruh di folder yang sama dengan
        index.html ini). Ganti file ini dengan video Anda.
+
+       PENTING SOAL SUARA:
+       Browser (Chrome, dll) MELARANG video autoplay BERSUARA
+       tanpa izin pengguna. Jadi video harus mulai dalam keadaan
+       muted, lalu suara dinyalakan setelah pengguna klik / tap
+       di mana saja, atau lewat tombol Suara di pojok kanan atas.
+       Itu sudah diatur otomatis di <script> di bawah.
        ══════════════════════════════════════════════════════════════ -->
   <div class="video-bg">
-    <video autoplay muted loop playsinline>
+    <!-- muted WAJIB ada agar autoplay bisa jalan di semua browser -->
+    <video id="bgVideo" autoplay muted loop playsinline>
       <source src="fakhriprofil.mp4" type="video/mp4" />
       Browser Anda tidak mendukung video.
     </video>
   </div>
 
+  <!-- Tombol Suara On/Off -->
+  <button id="soundToggle" class="sound-btn" aria-label="Nyalakan / matikan suara video" title="Nyalakan / matikan suara">
+    <!-- Icon: suara mati -->
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+      <line x1="23" x2="17" y1="9" y2="15"/>
+      <line x1="17" x2="23" y1="9" y2="15"/>
+    </svg>
+    <!-- Icon: suara nyala -->
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+    <span id="soundLabel">Suara: Mati</span>
+  </button>
+  <div id="soundHint" class="sound-hint">Klik di mana saja untuk mengaktifkan suara 🔊</div>
+
   <div class="page">
 
-    <!-- LOGO (image.png in same folder) -->
+    <!-- LOGO (logofekri.png in same folder) -->
     <div class="logo">
-      <img src="logofekri.png" alt="WAU Animation" />
+      <img src="logofekri.png" alt="Fakhriii321" />
     </div>
 
     <!-- COMING SOON -->
@@ -218,7 +294,7 @@
       <!-- TikTok (custom SVG, same as website's TikTokIcon component) -->
       <a href="https://www.tiktok.com/@fakhriii321" target="_blank" rel="noopener" title="TikTok">
         <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.07a8.16 8.16 0 0 0 4.77 1.52V7.15a4.85 4.85 0 0 1-1-.46z"/>
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.07a8.16 8.16 0 0 0 4.77 1.52V7.15a4.85 4.85 0 0 1-1-.46z"/>
         </svg>
       </a>
 
@@ -253,6 +329,65 @@
     </div>
     <p class="copy">&copy; 2026 Fakhriii321. All rights reserved.</p>
   </footer>
+
+  <script>
+    // ── PERBAIKAN SUARA VIDEO ──────────────────────────────────
+    // Kenapa sebelumnya tidak ada suara?
+    // 1. Di HTML ada atribut "muted" → suara pasti mati.
+    // 2. Browser melarang autoplay bersuara tanpa klik pengguna.
+    //
+    // Solusi di bawah:
+    // - Video tetap autoplay dalam keadaan muted (agar langsung jalan).
+    // - Saat pengguna KLIK / TAP di mana saja (atau klik tombol Suara),
+    //   suara langsung dinyalakan (muted = false, volume = 1).
+    // - Tombol Suara bisa dipakai untuk on/off kapan saja.
+    const video = document.getElementById('bgVideo');
+    const soundBtn = document.getElementById('soundToggle');
+    const soundLabel = document.getElementById('soundLabel');
+    const soundHint = document.getElementById('soundHint');
+
+    // Pastikan volume maksimal
+    video.volume = 1;
+
+    function updateSoundUI() {
+      const isOn = !video.muted;
+      soundBtn.classList.toggle('sound-on', isOn);
+      soundLabel.textContent = isOn ? 'Suara: Nyala' : 'Suara: Mati';
+      if (isOn) soundHint.classList.add('hidden');
+    }
+
+    function turnSoundOn() {
+      video.muted = false;
+      video.volume = 1;
+      // play() dipanggil ulang karena beberapa browser butuh ini
+      // setelah unmute agar suara benar-benar keluar
+      video.play().catch(() => {});
+      updateSoundUI();
+    }
+
+    function toggleSound() {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 1;
+        video.play().catch(() => {});
+      }
+      updateSoundUI();
+    }
+
+    // Klik tombol = toggle suara
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSound();
+    });
+
+    // Klik / tap di mana saja pertama kali = nyalakan suara otomatis
+    document.addEventListener('click', turnSoundOn, { once: true });
+    document.addEventListener('touchstart', turnSoundOn, { once: true, passive: true });
+
+    // Sinkronkan tampilan tombol dengan status video
+    video.addEventListener('volumechange', updateSoundUI);
+    updateSoundUI();
+  </script>
 
 </body>
 </html>
